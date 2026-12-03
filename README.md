@@ -27,7 +27,7 @@ conversations, and preview any activity without leaving the form.
 - **Fast:** loads 25 items at a time. A record with up to 25 activities gets them all in one query, so the
   timeline shows after three small queries and filters work without asking Dataverse again. Busier records load
   the next 25 as the user scrolls.
-- **English, Norwegian, Swedish and Danish**, following each user's language in Dataverse.
+- **English, Norwegian, Swedish, Danish and Dutch**, following each user's language in Dataverse.
 
 Everything shown is data from Dataverse; nothing is generated or summarised.
 
@@ -220,9 +220,9 @@ plain text.
 
 ## Languages
 
-The timeline shows English, Norwegian Bokmål, Swedish or Danish, following the language each user picks in Dataverse
+The timeline shows English, Norwegian Bokmål, Swedish, Danish or Dutch, following the language each user picks in Dataverse
 (**Settings → Personal Options → Languages**). Users with another language get the organisation's base language
-if it's one of these four, and English otherwise. Dates, times and numbers follow each user's Formats setting in
+if it's one of these five, and English otherwise. Dates, times and numbers follow each user's Formats setting in
 Dataverse, in their Dataverse time zone.
 
 Table and column names, status labels and choice values come from Dataverse, so they follow the environment's
