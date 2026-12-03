@@ -1,0 +1,687 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Control_Name" xml:space="preserve">
+    <value>Activiteitentijdlijn</value>
+  </data>
+  <data name="Control_Description" xml:space="preserve">
+    <value>Een configureerbare tijdlijn met activiteiten en notities voor elke tabel, met voorbeeld, filters en activiteitenoverzicht.</value>
+  </data>
+  <data name="Anchor_Name" xml:space="preserve">
+    <value>Hostkolom</value>
+  </data>
+  <data name="Anchor_Description" xml:space="preserve">
+    <value>Een willekeurige kolom op het formulier. De tijdlijn leest of wijzigt deze niet.</value>
+  </data>
+  <data name="ActivityTypes_Name" xml:space="preserve">
+    <value>Activiteitstypen</value>
+  </data>
+  <data name="ActivityTypes_Description" xml:space="preserve">
+    <value>Logische namen, gescheiden door komma's, bijvoorbeeld email,phonecall,task,appointment,new_message. Gebruik * voor alle activiteitstypen.</value>
+  </data>
+  <data name="IncludeNotes_Name" xml:space="preserve">
+    <value>Notities weergeven</value>
+  </data>
+  <data name="IncludeNotes_Description" xml:space="preserve">
+    <value>Notities en bestandsbijlagen bij het record weergeven en gebruikers notities laten schrijven.</value>
+  </data>
+  <data name="Option_Yes" xml:space="preserve">
+    <value>Ja</value>
+  </data>
+  <data name="Option_No" xml:space="preserve">
+    <value>Nee</value>
+  </data>
+  <data name="RelatedScope_Name" xml:space="preserve">
+    <value>Gerelateerde activiteiten</value>
+  </data>
+  <data name="RelatedScope_Description" xml:space="preserve">
+    <value>Alleen activiteiten die het record betreffen, of ook activiteiten waarbij het record afzender, ontvanger of deelnemer is. Bij een ander rolluptype voor activiteiten dan Geen bepaalt Dataverse dit.</value>
+  </data>
+  <data name="RelatedScope_Regarding" xml:space="preserve">
+    <value>Betreft het record</value>
+  </data>
+  <data name="RelatedScope_Parties" xml:space="preserve">
+    <value>Betreft of deelnemer</value>
+  </data>
+  <data name="RollupType_Name" xml:space="preserve">
+    <value>Rolluptype voor activiteiten</value>
+  </data>
+  <data name="RollupType_Description" xml:space="preserve">
+    <value>Hoe ver de tijdlijn naar beneden reikt, zoals het rolluptype voor activiteiten van de ingebouwde tijdlijn. Werkt bij account, contactpersoon, verkoopkans en potentiële klant; welke gerelateerde tabellen meetellen, stel je per relatie in (Rollup View). Elders toont de tijdlijn de eigen activiteiten van het record.</value>
+  </data>
+  <data name="RollupType_None" xml:space="preserve">
+    <value>Geen – alleen dit record</value>
+  </data>
+  <data name="RollupType_Related" xml:space="preserve">
+    <value>Gerelateerd – ook records direct eronder</value>
+  </data>
+  <data name="RollupType_Extended" xml:space="preserve">
+    <value>Uitgebreid – elk niveau eronder</value>
+  </data>
+  <data name="SortBy_Name" xml:space="preserve">
+    <value>Sorteren op</value>
+  </data>
+  <data name="SortBy_Description" xml:space="preserve">
+    <value>De datum waarop de tijdlijn wordt gesorteerd en gegroepeerd. Activiteitsdatum (standaard) gebruikt per type de datum die ertoe doet: afspraken op begin, taken en telefoongesprekken op vervaldatum (na afronding op de datum van voltooiing) en al het andere op Gemaakt op. Bij één kolom (bijvoorbeeld Verzenddatum) komen typen zonder die kolom achteraan, net als in de ingebouwde tijdlijn.</value>
+  </data>
+  <data name="SortBy_EventDate" xml:space="preserve">
+    <value>Activiteitsdatum (per type)</value>
+  </data>
+  <data name="SortBy_Created" xml:space="preserve">
+    <value>Gemaakt op</value>
+  </data>
+  <data name="SortBy_Modified" xml:space="preserve">
+    <value>Laatst bijgewerkt (gewijzigd op)</value>
+  </data>
+  <data name="SortBy_ActualEnd" xml:space="preserve">
+    <value>Werkelijk einde (voltooid)</value>
+  </data>
+  <data name="SortBy_DueDate" xml:space="preserve">
+    <value>Vervaldatum (gepland einde)</value>
+  </data>
+  <data name="SortBy_StartDate" xml:space="preserve">
+    <value>Begindatum (gepland begin)</value>
+  </data>
+  <data name="SortBy_SentOn" xml:space="preserve">
+    <value>Verzenddatum (alleen e-mails)</value>
+  </data>
+  <data name="NotesSortBy_Name" xml:space="preserve">
+    <value>Notities sorteren op</value>
+  </data>
+  <data name="NotesSortBy_Description" xml:space="preserve">
+    <value>De datum waarop notities worden gesorteerd als je op één kolom sorteert. De ingebouwde tijdlijn gebruikt Laatst bijgewerkt. Bij sorteren op activiteitsdatum gebruiken notities Gemaakt op.</value>
+  </data>
+  <data name="SortOrder_Name" xml:space="preserve">
+    <value>Standaardsorteervolgorde</value>
+  </data>
+  <data name="SortOrder_Description" xml:space="preserve">
+    <value>Nieuwste of oudste eerst. Gebruikers kunnen dit in de tijdlijn omdraaien.</value>
+  </data>
+  <data name="SortOrder_Desc" xml:space="preserve">
+    <value>Nieuwste eerst</value>
+  </data>
+  <data name="SortOrder_Asc" xml:space="preserve">
+    <value>Oudste eerst</value>
+  </data>
+  <data name="SortBy_SortDate" xml:space="preserve">
+    <value>Sorteerdatum</value>
+  </data>
+  <data name="CreateTypes_Name" xml:space="preserve">
+    <value>Typen die gebruikers kunnen maken</value>
+  </data>
+  <data name="CreateTypes_Description" xml:space="preserve">
+    <value>Activiteitstypen in het menu Nieuw, gescheiden door komma's. Laat leeg om het menu te verbergen.</value>
+  </data>
+  <data name="PageSize_Name" xml:space="preserve">
+    <value>Items per pagina</value>
+  </data>
+  <data name="PageSize_Description" xml:space="preserve">
+    <value>Hoeveel items er per keer worden geladen (5–100, standaard 25). Oudere items worden geladen terwijl de gebruiker schuift.</value>
+  </data>
+  <data name="Height_Name" xml:space="preserve">
+    <value>Hoogte (px)</value>
+  </data>
+  <data name="Height_Description" xml:space="preserve">
+    <value>0 (standaard): de tijdlijn groeit mee met de inhoud en de pagina schuift, net als bij de ingebouwde tijdlijn. Een getal: vaste hoogte in pixels met een eigen schuifbalk.</value>
+  </data>
+  <data name="Density_Name" xml:space="preserve">
+    <value>Standaarddichtheid</value>
+  </data>
+  <data name="Density_Description" xml:space="preserve">
+    <value>Ruim toont voorbeelden van de inhoud; compact toont één regel per item. Gebruikers kunnen wisselen.</value>
+  </data>
+  <data name="Density_Comfortable" xml:space="preserve">
+    <value>Ruim</value>
+  </data>
+  <data name="Density_Compact" xml:space="preserve">
+    <value>Compact</value>
+  </data>
+  <data name="ShowOverview_Name" xml:space="preserve">
+    <value>Overzicht weergeven</value>
+  </data>
+  <data name="ShowOverview_Description" xml:space="preserve">
+    <value>De regel met achterstallige en open items boven de tijdlijn weergeven.</value>
+  </data>
+  <data name="ThreadEmails_Name" xml:space="preserve">
+    <value>E-mailgesprekken groeperen</value>
+  </data>
+  <data name="ThreadEmails_Description" xml:space="preserve">
+    <value>Antwoorden en doorgestuurde e-mails met hetzelfde onderwerp als één gesprek weergeven.</value>
+  </data>
+  <data name="AdvancedConfig_Name" xml:space="preserve">
+    <value>Geavanceerde configuratie (JSON)</value>
+  </data>
+  <data name="AdvancedConfig_Description" xml:space="preserve">
+    <value>Optionele JSON met voorbeeldkolommen, kleuren, pictogrammen en datumregels per tabel, en standaardfilters. Zie de README van het onderdeel.</value>
+  </data>
+  <data name="title" xml:space="preserve">
+    <value>Tijdlijn</value>
+  </data>
+  <data name="newItem" xml:space="preserve">
+    <value>Nieuw</value>
+  </data>
+  <data name="note" xml:space="preserve">
+    <value>Notitie</value>
+  </data>
+  <data name="untitled" xml:space="preserve">
+    <value>(Geen onderwerp)</value>
+  </data>
+  <data name="refresh" xml:space="preserve">
+    <value>Vernieuwen</value>
+  </data>
+  <data name="searchPlaceholder" xml:space="preserve">
+    <value>Zoeken in titels en inhoud</value>
+  </data>
+  <data name="searchLimited" xml:space="preserve">
+    <value>Alleen de nieuwste {0} items zijn doorzocht (terug tot {1}).</value>
+  </data>
+  <data name="searchFailed" xml:space="preserve">
+    <value>De zoekopdracht is niet voltooid</value>
+  </data>
+  <data name="searchFailedHint" xml:space="preserve">
+    <value>Misschien duurde het te lang. Probeer het opnieuw of beperk de zoekopdracht met een filter.</value>
+  </data>
+  <data name="all" xml:space="preserve">
+    <value>Alle</value>
+  </data>
+  <data name="statusLabel" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="statusAll" xml:space="preserve">
+    <value>Elke status</value>
+  </data>
+  <data name="statusOpen" xml:space="preserve">
+    <value>Open</value>
+  </data>
+  <data name="statusOverdue" xml:space="preserve">
+    <value>Achterstallig</value>
+  </data>
+  <data name="statusCompleted" xml:space="preserve">
+    <value>Voltooid</value>
+  </data>
+  <data name="dateLabel" xml:space="preserve">
+    <value>Datum</value>
+  </data>
+  <data name="dateAny" xml:space="preserve">
+    <value>Elke periode</value>
+  </data>
+  <data name="dateLast7" xml:space="preserve">
+    <value>Afgelopen 7 dagen</value>
+  </data>
+  <data name="dateLast30" xml:space="preserve">
+    <value>Afgelopen 30 dagen</value>
+  </data>
+  <data name="dateLast90" xml:space="preserve">
+    <value>Afgelopen 90 dagen</value>
+  </data>
+  <data name="onlyMine" xml:space="preserve">
+    <value>Alleen van mij</value>
+  </data>
+  <data name="clearFilters" xml:space="preserve">
+    <value>Filters wissen</value>
+  </data>
+  <data name="today" xml:space="preserve">
+    <value>Vandaag</value>
+  </data>
+  <data name="yesterday" xml:space="preserve">
+    <value>Gisteren</value>
+  </data>
+  <data name="tomorrow" xml:space="preserve">
+    <value>Morgen</value>
+  </data>
+  <data name="overdueCount" xml:space="preserve">
+    <value>{0} achterstallig</value>
+  </data>
+  <data name="openCount" xml:space="preserve">
+    <value>{0} open</value>
+  </data>
+  <data name="noActivityYet" xml:space="preserve">
+    <value>Nog geen activiteit</value>
+  </data>
+  <data name="noActivityHint" xml:space="preserve">
+    <value>Schrijf een notitie of maak een activiteit om te beginnen.</value>
+  </data>
+  <data name="noMatches" xml:space="preserve">
+    <value>Niets voldoet aan deze filters</value>
+  </data>
+  <data name="noMatchesHint" xml:space="preserve">
+    <value>Probeer een andere zoekopdracht of wis de filters.</value>
+  </data>
+  <data name="saveRecordFirst" xml:space="preserve">
+    <value>Sla het record op om de tijdlijn te starten</value>
+  </data>
+  <data name="loadMore" xml:space="preserve">
+    <value>Meer laden</value>
+  </data>
+  <data name="errorLoading" xml:space="preserve">
+    <value>De tijdlijn kan niet worden geladen</value>
+  </data>
+  <data name="retry" xml:space="preserve">
+    <value>Opnieuw proberen</value>
+  </data>
+  <data name="writeNote" xml:space="preserve">
+    <value>Schrijf een notitie…</value>
+  </data>
+  <data name="noteTitle" xml:space="preserve">
+    <value>Titel (optioneel)</value>
+  </data>
+  <data name="attachFile" xml:space="preserve">
+    <value>Bestand toevoegen</value>
+  </data>
+  <data name="removeFile" xml:space="preserve">
+    <value>Bestand verwijderen</value>
+  </data>
+  <data name="save" xml:space="preserve">
+    <value>Opslaan</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>Annuleren</value>
+  </data>
+  <data name="openRecord" xml:space="preserve">
+    <value>Record openen</value>
+  </data>
+  <data name="markComplete" xml:space="preserve">
+    <value>Markeren als voltooid</value>
+  </data>
+  <data name="copyLink" xml:space="preserve">
+    <value>Koppeling kopiëren</value>
+  </data>
+  <data name="linkCopied" xml:space="preserve">
+    <value>Koppeling gekopieerd</value>
+  </data>
+  <data name="close" xml:space="preserve">
+    <value>Sluiten</value>
+  </data>
+  <data name="previousItem" xml:space="preserve">
+    <value>Vorig item</value>
+  </data>
+  <data name="nextItem" xml:space="preserve">
+    <value>Volgend item</value>
+  </data>
+  <data name="itemOfTotal" xml:space="preserve">
+    <value>{0} van {1}</value>
+  </data>
+  <data name="from" xml:space="preserve">
+    <value>Van</value>
+  </data>
+  <data name="to" xml:space="preserve">
+    <value>Aan</value>
+  </data>
+  <data name="cc" xml:space="preserve">
+    <value>Cc</value>
+  </data>
+  <data name="attendees" xml:space="preserve">
+    <value>Deelnemers</value>
+  </data>
+  <data name="dueOn" xml:space="preserve">
+    <value>Vervalt {0}</value>
+  </data>
+  <data name="startsAt" xml:space="preserve">
+    <value>Begint {0}</value>
+  </data>
+  <data name="duration" xml:space="preserve">
+    <value>Duur</value>
+  </data>
+  <data name="owner" xml:space="preserve">
+    <value>Eigenaar</value>
+  </data>
+  <data name="createdBy" xml:space="preserve">
+    <value>Gemaakt door</value>
+  </data>
+  <data name="attachments" xml:space="preserve">
+    <value>Bijlagen</value>
+  </data>
+  <data name="download" xml:space="preserve">
+    <value>Downloaden</value>
+  </data>
+  <data name="messages" xml:space="preserve">
+    <value>{0} berichten</value>
+  </data>
+  <data name="showAllMessages" xml:space="preserve">
+    <value>Alle {0} berichten weergeven</value>
+  </data>
+  <data name="showFewerMessages" xml:space="preserve">
+    <value>Minder weergeven</value>
+  </data>
+  <data name="showImages" xml:space="preserve">
+    <value>Afbeeldingen weergeven</value>
+  </data>
+  <data name="remoteImagesBlocked" xml:space="preserve">
+    <value>Externe afbeeldingen zijn geblokkeerd om je privacy te beschermen.</value>
+  </data>
+  <data name="details" xml:space="preserve">
+    <value>Details</value>
+  </data>
+  <data name="incoming" xml:space="preserve">
+    <value>Inkomend</value>
+  </data>
+  <data name="outgoing" xml:space="preserve">
+    <value>Uitgaand</value>
+  </data>
+  <data name="newBadge" xml:space="preserve">
+    <value>Nieuw</value>
+  </data>
+  <data name="newSinceLastVisit" xml:space="preserve">
+    <value>{0} nieuw sinds je laatste bezoek</value>
+  </data>
+  <data name="completeFailed" xml:space="preserve">
+    <value>De activiteit kan niet worden voltooid.</value>
+  </data>
+  <data name="noteFailed" xml:space="preserve">
+    <value>De notitie kan niet worden opgeslagen.</value>
+  </data>
+  <data name="actionFailed" xml:space="preserve">
+    <value>Er is iets misgegaan.</value>
+  </data>
+  <data name="comfortable" xml:space="preserve">
+    <value>Ruim</value>
+  </data>
+  <data name="compact" xml:space="preserve">
+    <value>Compact</value>
+  </data>
+  <data name="viewOptions" xml:space="preserve">
+    <value>Weergaveopties</value>
+  </data>
+  <data name="preview" xml:space="preserve">
+    <value>Voorbeeld</value>
+  </data>
+  <data name="priorityHigh" xml:space="preserve">
+    <value>Hoge prioriteit</value>
+  </data>
+  <data name="noContent" xml:space="preserve">
+    <value>Geen beschrijving</value>
+  </data>
+  <data name="configWarning" xml:space="preserve">
+    <value>Configuratie van de tijdlijn</value>
+  </data>
+  <data name="keyboardHint" xml:space="preserve">
+    <value>↑ ↓ om te navigeren · Enter voor voorbeeld · O om te openen</value>
+  </data>
+  <data name="noteSaved" xml:space="preserve">
+    <value>Notitie opgeslagen</value>
+  </data>
+  <data name="completedToast" xml:space="preserve">
+    <value>Gemarkeerd als voltooid</value>
+  </data>
+  <data name="loadingPreview" xml:space="preserve">
+    <value>Voorbeeld laden</value>
+  </data>
+  <data name="filterByType" xml:space="preserve">
+    <value>Filteren op type</value>
+  </data>
+  <data name="filterActive" xml:space="preserve">
+    <value>{0} filters</value>
+  </data>
+  <data name="noteCreatedBy" xml:space="preserve">
+    <value>{0} schreef</value>
+  </data>
+  <data name="callWith" xml:space="preserve">
+    <value>Telefoongesprek met {0}</value>
+  </data>
+  <data name="itemsCount" xml:space="preserve">
+    <value>{0} items</value>
+  </data>
+  <data name="upcoming" xml:space="preserve">
+    <value>Binnenkort</value>
+  </data>
+  <data name="moreUpcoming" xml:space="preserve">
+    <value>Nog {0} binnenkort</value>
+  </data>
+  <data name="conversation" xml:space="preserve">
+    <value>Gesprek</value>
+  </data>
+  <data name="openLatest" xml:space="preserve">
+    <value>Nieuwste e-mail openen</value>
+  </data>
+  <data name="expandAll" xml:space="preserve">
+    <value>Alles uitvouwen</value>
+  </data>
+  <data name="collapseAll" xml:space="preserve">
+    <value>Samenvouwen</value>
+  </data>
+  <data name="filter" xml:space="preserve">
+    <value>Filter</value>
+  </data>
+  <data name="search" xml:space="preserve">
+    <value>Zoeken</value>
+  </data>
+  <data name="showQuoted" xml:space="preserve">
+    <value>Geciteerde tekst weergeven</value>
+  </data>
+  <data name="hideQuoted" xml:space="preserve">
+    <value>Geciteerde tekst verbergen</value>
+  </data>
+  <data name="sortBy" xml:space="preserve">
+    <value>Sorteren op</value>
+  </data>
+  <data name="sortEvent" xml:space="preserve">
+    <value>Activiteitsdatum</value>
+  </data>
+  <data name="sortCreated" xml:space="preserve">
+    <value>Gemaakt</value>
+  </data>
+  <data name="sortModified" xml:space="preserve">
+    <value>Laatst bijgewerkt</value>
+  </data>
+  <data name="sortActualEnd" xml:space="preserve">
+    <value>Voltooid</value>
+  </data>
+  <data name="sortDue" xml:space="preserve">
+    <value>Vervaldatum</value>
+  </data>
+  <data name="sortStart" xml:space="preserve">
+    <value>Begindatum</value>
+  </data>
+  <data name="sortSent" xml:space="preserve">
+    <value>Verzenddatum</value>
+  </data>
+  <data name="sortSortDate" xml:space="preserve">
+    <value>Sorteerdatum</value>
+  </data>
+  <data name="newestFirst" xml:space="preserve">
+    <value>Nieuwste eerst</value>
+  </data>
+  <data name="oldestFirst" xml:space="preserve">
+    <value>Oudste eerst</value>
+  </data>
+  <data name="verbUpdated" xml:space="preserve">
+    <value>Bijgewerkt</value>
+  </data>
+  <data name="verbCompleted" xml:space="preserve">
+    <value>Voltooid</value>
+  </data>
+  <data name="verbDue" xml:space="preserve">
+    <value>Vervalt</value>
+  </data>
+  <data name="verbStarts" xml:space="preserve">
+    <value>Begint</value>
+  </data>
+  <data name="verbSent" xml:space="preserve">
+    <value>Verzonden</value>
+  </data>
+  <data name="createdAt" xml:space="preserve">
+    <value>Gemaakt: {0}</value>
+  </data>
+  <data name="updatedAt" xml:space="preserve">
+    <value>Laatst bijgewerkt: {0}</value>
+  </data>
+  <data name="completedAt" xml:space="preserve">
+    <value>Voltooid: {0}</value>
+  </data>
+  <data name="wasDue" xml:space="preserve">
+    <value>Vervaldatum was {0}</value>
+  </data>
+  <data name="with" xml:space="preserve">
+    <value>Met</value>
+  </data>
+  <data name="dueLabel" xml:space="preserve">
+    <value>Vervaldatum</value>
+  </data>
+  <data name="detailCreated" xml:space="preserve">
+    <value>Gemaakt</value>
+  </data>
+  <data name="detailUpdated" xml:space="preserve">
+    <value>Laatst bijgewerkt</value>
+  </data>
+  <data name="byPerson" xml:space="preserve">
+    <value>{0} door {1}</value>
+  </data>
+  <data name="editInForm" xml:space="preserve">
+    <value>Bewerken in formulier</value>
+  </data>
+  <data name="editStart" xml:space="preserve">
+    <value>Begin</value>
+  </data>
+  <data name="editEnd" xml:space="preserve">
+    <value>Einde</value>
+  </data>
+  <data name="editTime" xml:space="preserve">
+    <value>Tijd</value>
+  </data>
+  <data name="editDate" xml:space="preserve">
+    <value>Datum</value>
+  </data>
+  <data name="editTitleRequired" xml:space="preserve">
+    <value>Voer een titel in.</value>
+  </data>
+  <data name="editNoteEmpty" xml:space="preserve">
+    <value>Een notitie heeft een titel of tekst nodig.</value>
+  </data>
+  <data name="editInvalidDate" xml:space="preserve">
+    <value>Voer een geldige datum en tijd in.</value>
+  </data>
+  <data name="editEndBeforeStart" xml:space="preserve">
+    <value>Het einde moet na het begin liggen.</value>
+  </data>
+  <data name="editRichText" xml:space="preserve">
+    <value>Deze tekst heeft opmaak en wijzig je daarom in het formulier.</value>
+  </data>
+  <data name="editAllDay" xml:space="preserve">
+    <value>Hele dag. De datums wijzig je in het formulier.</value>
+  </data>
+  <data name="addTitle" xml:space="preserve">
+    <value>Titel toevoegen</value>
+  </data>
+  <data name="addDescription" xml:space="preserve">
+    <value>Beschrijving toevoegen</value>
+  </data>
+  <data name="addText" xml:space="preserve">
+    <value>Schrijf iets</value>
+  </data>
+  <data name="changeTitle" xml:space="preserve">
+    <value>Titel wijzigen</value>
+  </data>
+  <data name="changeText" xml:space="preserve">
+    <value>Tekst wijzigen</value>
+  </data>
+  <data name="changeStatus" xml:space="preserve">
+    <value>Status wijzigen</value>
+  </data>
+  <data name="changeDate" xml:space="preserve">
+    <value>Datum wijzigen</value>
+  </data>
+  <data name="changePriority" xml:space="preserve">
+    <value>Prioriteit wijzigen</value>
+  </data>
+  <data name="noDueDate" xml:space="preserve">
+    <value>Geen vervaldatum</value>
+  </data>
+  <data name="clearDate" xml:space="preserve">
+    <value>Datum verwijderen</value>
+  </data>
+  <data name="inAWeek" xml:space="preserve">
+    <value>Over een week</value>
+  </data>
+  <data name="previousMonth" xml:space="preserve">
+    <value>Vorige maand</value>
+  </data>
+  <data name="nextMonth" xml:space="preserve">
+    <value>Volgende maand</value>
+  </data>
+  <data name="saved" xml:space="preserve">
+    <value>Opgeslagen</value>
+  </data>
+  <data name="saving" xml:space="preserve">
+    <value>Opslaan</value>
+  </data>
+  <data name="saveFailed" xml:space="preserve">
+    <value>Opslaan is mislukt.</value>
+  </data>
+  <data name="statusCanceled" xml:space="preserve">
+    <value>Geannuleerd</value>
+  </data>
+  <data name="statusScheduled" xml:space="preserve">
+    <value>Gepland</value>
+  </data>
+  <data name="verbOverdue" xml:space="preserve">
+    <value>Achterstallig</value>
+  </data>
+  <data name="fieldStatus" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="fieldPriority" xml:space="preserve">
+    <value>Prioriteit</value>
+  </data>
+  <data name="fieldWhen" xml:space="preserve">
+    <value>Wanneer</value>
+  </data>
+  <data name="fieldSent" xml:space="preserve">
+    <value>Verzonden</value>
+  </data>
+  <data name="fieldReceived" xml:space="preserve">
+    <value>Ontvangen</value>
+  </data>
+  <data name="fieldDescription" xml:space="preserve">
+    <value>Beschrijving</value>
+  </data>
+  <data name="fieldText" xml:space="preserve">
+    <value>Tekst</value>
+  </data>
+  <data name="confirmCompleteTitle" xml:space="preserve">
+    <value>Markeren als voltooid?</value>
+  </data>
+  <data name="confirmCancelTitle" xml:space="preserve">
+    <value>Deze activiteit annuleren?</value>
+  </data>
+  <data name="confirmCloseBody" xml:space="preserve">
+    <value>‘{0}’ krijgt de status {1}. Daarna kun je dit hier niet meer wijzigen.</value>
+  </data>
+  <data name="confirmComplete" xml:space="preserve">
+    <value>Voltooien</value>
+  </data>
+  <data name="confirmCancel" xml:space="preserve">
+    <value>Activiteit annuleren</value>
+  </data>
+  <data name="keepOpen" xml:space="preserve">
+    <value>Open laten</value>
+  </data>
+</root>

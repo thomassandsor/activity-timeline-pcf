@@ -2,12 +2,13 @@
 import { writeFileSync, mkdirSync } from "fs";
 import { join } from "path";
 
-/** The languages every component ships. Each table entry is [English, Norwegian Bokmål, Swedish, Danish]. */
+/** The languages every component ships. Each table entry is [English, Norwegian Bokmål, Swedish, Danish, Dutch]. */
 export const LANGUAGES = [
     { lcid: "1033", name: "English" },
     { lcid: "1044", name: "Norwegian" },
     { lcid: "1053", name: "Swedish" },
     { lcid: "1030", name: "Danish" },
+    { lcid: "1043", name: "Dutch" },
 ];
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");

@@ -1,7 +1,7 @@
 import { IInputs } from "../generated/ManifestTypes";
 import { canComplete, canEdit, dateRule, eventDate, mapPriority, mapState, previewColumns, quickEdit, ruledTypes, withStatusDetails } from "../model/activityTypes";
 import { allowsAllTypes, DateRule, FeedSort, ROLLUP_TABLES, RollupType, SortColumn, SortOrder, TimelineConfig } from "../model/config";
-import { DateEnv, formatFull } from "../model/dates";
+import { DateEnv, formatFull, formatMedium } from "../model/dates";
 import { applyChanges } from "../model/edit";
 import { compareByDate, isOpenState } from "../model/feed";
 import { looksLikeHtml, makeSnippet, noteHeading, threadKeyFor } from "../model/html";
@@ -9,6 +9,7 @@ import {
     ActivityTypeInfo, AttachmentRef, Counts, EditValues, ItemChanges, ItemDetails, ItemState, PartyRef, StatusOption, PreviewField, RecordContext,
     StateLabels, TimelineFilters, TimelineItem,
 } from "../model/types";
+import { chatSummaryHtml, parseTranscript, transcriptHtml } from "../model/transcript";
 import { FeedPagers, FileContent, HydratingPager, MergedPager, NewNote, SearchHits, SearchPager, Stream, StreamPage, TimelineDataSource } from "./dataSource";
 
 type Row = Record<string, unknown>;
@@ -1173,6 +1174,7 @@ export class DataverseDataSource implements TimelineDataSource {
             };
         }
         const attachmentsPromise = this.getAttachments(item.id);
+        const contentPromise = this.addContent(item);
         const columns = previewColumns(item.entity, this.config);
         const open = canEdit(item);
         // What the preview can change comes along in the same query, so being able to work on an item costs nothing extra
@@ -1199,7 +1201,52 @@ export class DataverseDataSource implements TimelineDataSource {
                 // A misconfigured column shouldn't break the preview; the rest still renders
             }
         }
+        await contentPromise;
         return { fields, attachments: await attachmentsPromise, edit, statuses: open ? withStatusDetails(statusOptions(md), await this.getStateLabels()) : undefined };
+    }
+
+    /**
+     * What was said, for types that keep it somewhere else than the description: a conversation's transcript and a
+     * Teams chat's summary. Put on the item, where the preview reads every body. Without it the preview still shows
+     * the details, so a missing transcript or a refused read is no error.
+     */
+    private async addContent(item: TimelineItem): Promise<void> {
+        if (item.body) return;
+        try {
+            if (item.entity === "msdyn_ocliveworkitem") {
+                const html = await this.conversationTranscript(item.id);
+                if (html) {
+                    item.body = html;
+                    item.bodyIsHtml = true;
+                }
+            } else if (item.entity === "chat") {
+                const row = (await this.context.webAPI.retrieveRecord("chat", item.id, "?$select=eventssummary")) as Row;
+                const summary = str(row, "eventssummary");
+                if (summary) {
+                    item.body = chatSummaryHtml(summary);
+                    item.bodyIsHtml = true;
+                }
+            }
+        } catch {
+            // Shown without its content
+        }
+    }
+
+    private async conversationTranscript(conversationId: string): Promise<string | undefined> {
+        const transcripts = await this.context.webAPI.retrieveMultipleRecords(
+            "msdyn_transcript", `?$select=msdyn_transcriptid&$filter=_msdyn_liveworkitemidid_value eq ${conversationId}&$orderby=createdon desc`, 1);
+        const transcriptId = str((transcripts.entities as Row[])[0] ?? {}, "msdyn_transcriptid");
+        if (!transcriptId) return undefined;
+        const files = await this.context.webAPI.retrieveMultipleRecords(
+            "annotation", `?$select=annotationid,filesize&$filter=_objectid_value eq ${transcriptId} and isdocument eq true&$orderby=createdon desc`, 1);
+        const file = (files.entities as Row[])[0];
+        const fileId = file ? str(file, "annotationid") : undefined;
+        // A transcript of several megabytes would hold up the preview; the conversation's own form shows it
+        if (!fileId || (num(file, "filesize") ?? 0) > MAX_TRANSCRIPT_BYTES) return undefined;
+        const body = str((await this.context.webAPI.retrieveRecord("annotation", fileId, "?$select=documentbody")) as Row, "documentbody");
+        if (!body) return undefined;
+        const messages = parseTranscript(decodeBase64Utf8(body));
+        return messages.length > 0 ? transcriptHtml(messages, (d) => formatMedium(this.env, d)) : undefined;
     }
 
     private editValues(row: Row, md: MetadataLike | undefined): EditValues {
@@ -1397,6 +1444,15 @@ function pageOf(items: TimelineItem[], cursor: string | undefined, size: number)
     const from = cursor ? Number(cursor) : 0;
     const to = from + size;
     return { items: items.slice(from, to), next: to < items.length ? String(to) : undefined };
+}
+
+const MAX_TRANSCRIPT_BYTES = 2 * 1024 * 1024;
+
+function decodeBase64Utf8(base64: string): string {
+    const binary = window.atob(base64);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    return new TextDecoder("utf-8").decode(bytes);
 }
 
 function readSessionFlag(key: string): boolean {

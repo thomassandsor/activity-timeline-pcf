@@ -33,6 +33,12 @@ const KNOWN: Record<string, KnownType> = {
     opportunityclose: { color: "forest", icon: "receipt", previewColumns: ["actualrevenue", "actualend", "ownerid"], canComplete: false },
     quoteclose: { color: "forest", icon: "receipt", previewColumns: ["ownerid"], canComplete: false },
     orderclose: { color: "forest", icon: "receipt", previewColumns: ["ownerid"], canComplete: false },
+    // Omnichannel and Teams: made by the system, so there is nothing to complete from here
+    msdyn_ocliveworkitem: {
+        color: "teal", icon: "chat", canComplete: false,
+        previewColumns: ["msdyn_channel", "msdyn_cdsqueueid", "msdyn_activeagentid", "msdyn_startedon", "msdyn_closedon", "msdyn_customersentimentlabel", "regardingobjectid"],
+    },
+    chat: { color: "cornflower", icon: "chat", previewColumns: ["linkedby", "linkedon", "modifiedinteamson", "regardingobjectid"], canComplete: false },
     annotation: { color: "marigold", icon: "note", previewColumns: [], canComplete: false, quickEdit: "text" },
 };
 
