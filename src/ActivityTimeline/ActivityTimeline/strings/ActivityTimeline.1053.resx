@@ -684,4 +684,103 @@
   <data name="keepOpen" xml:space="preserve">
     <value>Behåll öppen</value>
   </data>
+  <data name="formatting" xml:space="preserve">
+    <value>Formatering</value>
+  </data>
+  <data name="formatBold" xml:space="preserve">
+    <value>Fetstil (Ctrl+B)</value>
+  </data>
+  <data name="formatItalic" xml:space="preserve">
+    <value>Kursiv (Ctrl+I)</value>
+  </data>
+  <data name="formatUnderline" xml:space="preserve">
+    <value>Understrykning (Ctrl+U)</value>
+  </data>
+  <data name="formatBullets" xml:space="preserve">
+    <value>Punktlista</value>
+  </data>
+  <data name="formatNumbers" xml:space="preserve">
+    <value>Numrerad lista</value>
+  </data>
+  <data name="formatLink" xml:space="preserve">
+    <value>Infoga länk (Ctrl+K)</value>
+  </data>
+  <data name="formatMore" xml:space="preserve">
+    <value>Mer</value>
+  </data>
+  <data name="formatMoreLabel" xml:space="preserve">
+    <value>Mer formatering</value>
+  </data>
+  <data name="formatStrike" xml:space="preserve">
+    <value>Genomstrykning</value>
+  </data>
+  <data name="formatTextColor" xml:space="preserve">
+    <value>Textfärg</value>
+  </data>
+  <data name="formatHighlight" xml:space="preserve">
+    <value>Markeringsfärg</value>
+  </data>
+  <data name="formatIndent" xml:space="preserve">
+    <value>Öka indrag</value>
+  </data>
+  <data name="formatOutdent" xml:space="preserve">
+    <value>Minska indrag</value>
+  </data>
+  <data name="formatQuote" xml:space="preserve">
+    <value>Citat</value>
+  </data>
+  <data name="formatClear" xml:space="preserve">
+    <value>Ta bort formatering</value>
+  </data>
+  <data name="colorAuto" xml:space="preserve">
+    <value>Automatisk</value>
+  </data>
+  <data name="colorNone" xml:space="preserve">
+    <value>Ingen färg</value>
+  </data>
+  <data name="colorRed" xml:space="preserve">
+    <value>Röd</value>
+  </data>
+  <data name="colorOrange" xml:space="preserve">
+    <value>Orange</value>
+  </data>
+  <data name="colorGreen" xml:space="preserve">
+    <value>Grön</value>
+  </data>
+  <data name="colorBlue" xml:space="preserve">
+    <value>Blå</value>
+  </data>
+  <data name="colorPurple" xml:space="preserve">
+    <value>Lila</value>
+  </data>
+  <data name="colorGrey" xml:space="preserve">
+    <value>Grå</value>
+  </data>
+  <data name="colorYellow" xml:space="preserve">
+    <value>Gul</value>
+  </data>
+  <data name="colorPink" xml:space="preserve">
+    <value>Rosa</value>
+  </data>
+  <data name="linkAddress" xml:space="preserve">
+    <value>Webbadress</value>
+  </data>
+  <data name="linkAdd" xml:space="preserve">
+    <value>Lägg till länk</value>
+  </data>
+  <data name="linkRemove" xml:space="preserve">
+    <value>Ta bort länk</value>
+  </data>
+  <data name="screenshotName" xml:space="preserve">
+    <value>Skärmbild</value>
+  </data>
+  <data name="noteHasFile" xml:space="preserve">
+    <value>Anteckningen har redan en bifogad fil. Ta bort den för att bifoga en annan.</value>
+  </data>
+  <data name="pasteImageInNew" xml:space="preserve">
+    <value>Bilder bifogas när du skriver en ny anteckning.</value>
+  </data>
+  <data name="noteRichReadOnly" xml:space="preserve">
+    <value>Den här anteckningen har tabeller eller bilder, så den kan inte ändras här.</value>
+  </data>
 </root>

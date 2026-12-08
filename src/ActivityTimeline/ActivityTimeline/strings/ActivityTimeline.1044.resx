@@ -684,4 +684,103 @@
   <data name="keepOpen" xml:space="preserve">
     <value>Behold åpen</value>
   </data>
+  <data name="formatting" xml:space="preserve">
+    <value>Formatering</value>
+  </data>
+  <data name="formatBold" xml:space="preserve">
+    <value>Fet (Ctrl+B)</value>
+  </data>
+  <data name="formatItalic" xml:space="preserve">
+    <value>Kursiv (Ctrl+I)</value>
+  </data>
+  <data name="formatUnderline" xml:space="preserve">
+    <value>Understreking (Ctrl+U)</value>
+  </data>
+  <data name="formatBullets" xml:space="preserve">
+    <value>Punktliste</value>
+  </data>
+  <data name="formatNumbers" xml:space="preserve">
+    <value>Nummerert liste</value>
+  </data>
+  <data name="formatLink" xml:space="preserve">
+    <value>Sett inn lenke (Ctrl+K)</value>
+  </data>
+  <data name="formatMore" xml:space="preserve">
+    <value>Mer</value>
+  </data>
+  <data name="formatMoreLabel" xml:space="preserve">
+    <value>Mer formatering</value>
+  </data>
+  <data name="formatStrike" xml:space="preserve">
+    <value>Gjennomstreking</value>
+  </data>
+  <data name="formatTextColor" xml:space="preserve">
+    <value>Tekstfarge</value>
+  </data>
+  <data name="formatHighlight" xml:space="preserve">
+    <value>Uthevingsfarge</value>
+  </data>
+  <data name="formatIndent" xml:space="preserve">
+    <value>Øk innrykk</value>
+  </data>
+  <data name="formatOutdent" xml:space="preserve">
+    <value>Reduser innrykk</value>
+  </data>
+  <data name="formatQuote" xml:space="preserve">
+    <value>Sitat</value>
+  </data>
+  <data name="formatClear" xml:space="preserve">
+    <value>Fjern formatering</value>
+  </data>
+  <data name="colorAuto" xml:space="preserve">
+    <value>Automatisk</value>
+  </data>
+  <data name="colorNone" xml:space="preserve">
+    <value>Ingen farge</value>
+  </data>
+  <data name="colorRed" xml:space="preserve">
+    <value>Rød</value>
+  </data>
+  <data name="colorOrange" xml:space="preserve">
+    <value>Oransje</value>
+  </data>
+  <data name="colorGreen" xml:space="preserve">
+    <value>Grønn</value>
+  </data>
+  <data name="colorBlue" xml:space="preserve">
+    <value>Blå</value>
+  </data>
+  <data name="colorPurple" xml:space="preserve">
+    <value>Lilla</value>
+  </data>
+  <data name="colorGrey" xml:space="preserve">
+    <value>Grå</value>
+  </data>
+  <data name="colorYellow" xml:space="preserve">
+    <value>Gul</value>
+  </data>
+  <data name="colorPink" xml:space="preserve">
+    <value>Rosa</value>
+  </data>
+  <data name="linkAddress" xml:space="preserve">
+    <value>Nettadresse</value>
+  </data>
+  <data name="linkAdd" xml:space="preserve">
+    <value>Legg til lenke</value>
+  </data>
+  <data name="linkRemove" xml:space="preserve">
+    <value>Fjern lenke</value>
+  </data>
+  <data name="screenshotName" xml:space="preserve">
+    <value>Skjermbilde</value>
+  </data>
+  <data name="noteHasFile" xml:space="preserve">
+    <value>Notatet har allerede et vedlegg. Fjern det for å legge ved et annet.</value>
+  </data>
+  <data name="pasteImageInNew" xml:space="preserve">
+    <value>Bilder legges ved når du skriver et nytt notat.</value>
+  </data>
+  <data name="noteRichReadOnly" xml:space="preserve">
+    <value>Dette notatet har tabeller eller bilder, så det kan ikke endres her.</value>
+  </data>
 </root>

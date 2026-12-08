@@ -9,11 +9,13 @@ import {
 import { canComplete, canEdit, dateRule, quickEdit } from "../model/activityTypes";
 import { formatDuration, formatFull, formatShortDate } from "../model/dates";
 import { isOpenState } from "../model/feed";
-import { escapeHtml, stripReplyPrefixes } from "../model/html";
+import { escapeHtml, looksLikeHtml, stripReplyPrefixes } from "../model/html";
+import { canEditNote } from "../model/richText";
 import { AttachmentRef, EditValues, FeedEntry, ItemChanges, ItemDetails, StatusOption, TimelineItem } from "../model/types";
 import { NODE, People, SectionHeader, TypeNode } from "./CardParts";
 import { useConfirmClose } from "./ConfirmClose";
 import { HtmlFrame } from "./HtmlFrame";
+import { RichTextEditor } from "./RichTextEditor";
 import { useTimelineEnv } from "./TimelineContext";
 import { errorMessage } from "./useTimeline";
 import { DateChip, DateText, InlineText, keyDate, PriorityChip, Prop, StatusChip } from "./WorkControls";
@@ -479,6 +481,7 @@ const ItemPanel: React.FC<{
                 ...before,
                 title: changes.title ?? before.title,
                 text: changes.text ?? before.text,
+                textIsRich: item.kind === "note" && changes.text !== undefined ? looksLikeHtml(changes.text) : before.textIsRich,
                 start: changes.start === undefined ? before.start : changes.start ?? undefined,
                 end: changes.end === undefined ? before.end : changes.end ?? undefined,
                 priority: changes.priority ?? before.priority,
@@ -524,8 +527,12 @@ const ItemPanel: React.FC<{
     // The date shown is the one that can be changed, whatever the feed is sorted by
     const date = keyDate(item, quick === "due" ? "due" : quick === "span" ? "start" : dateRule(item.entity, config), t, dates);
     const datesEditable = workable && quick !== "text" && !values?.allDay;
-    // The fields are there from the start, so nothing moves when what's in them has loaded
-    const textEditable = !!quick && !item.bodyIsHtml && !values?.textIsRich;
+    // The fields are there from the start, so nothing moves when what's in them has loaded.
+    // A note's formatting is edited here too, unless it has things the editor can't make (tables, pictures).
+    const noteText = values?.text ?? item.body ?? "";
+    const noteRich = item.kind === "note" && (values ? values.textIsRich : !!item.bodyIsHtml);
+    const noteLocked = React.useMemo(() => noteRich && !canEditNote(noteText), [noteRich, noteText]);
+    const textEditable = item.kind === "note" ? !!quick && !noteLocked : !!quick && !item.bodyIsHtml && !values?.textIsRich;
     const textLabel = item.kind === "note" ? t("fieldText") : t("fieldDescription");
     const closeStatus = details?.statuses?.find((s) => s.state === 1);
     const showComplete = item.kind === "activity" && isOpenState(item.state) && canComplete(item.entity);
@@ -585,13 +592,25 @@ const ItemPanel: React.FC<{
                     )}
                     {textEditable ? (
                         <Prop wide label={textLabel}>
-                            <InlineText
-                                value={values?.text ?? item.body ?? ""}
-                                readOnly={!values}
-                                label={t("changeText")}
-                                placeholder={item.kind === "note" ? t("addText") : t("addDescription")}
-                                onCommit={commitText}
-                            />
+                            {item.kind === "note" ? (
+                                <RichTextEditor
+                                    value={noteText}
+                                    readOnly={!values}
+                                    toolbar="focus"
+                                    label={t("changeText")}
+                                    placeholder={t("addText")}
+                                    fileHint={t("pasteImageInNew")}
+                                    onCommit={commitText}
+                                />
+                            ) : (
+                                <InlineText
+                                    value={values?.text ?? item.body ?? ""}
+                                    readOnly={!values}
+                                    label={t("changeText")}
+                                    placeholder={t("addDescription")}
+                                    onCommit={commitText}
+                                />
+                            )}
                         </Prop>
                     ) : (
                         !!item.body &&
@@ -602,6 +621,11 @@ const ItemPanel: React.FC<{
                                 <Body item={item} inlineImages={inlineImages} />
                             </Prop>
                         ))
+                    )}
+                    {workable && noteLocked && (
+                        <div className={styles.hint}>
+                            <span>{t("noteRichReadOnly")}</span>
+                        </div>
                     )}
                     {workable && values?.textIsRich && item.kind === "activity" && (
                         <div className={styles.hint}>
@@ -837,7 +861,7 @@ const Body: React.FC<{ item: TimelineItem; inlineImages: Record<string, string>;
     return <div className={styles.text}>{item.body}</div>;
 };
 
-function formatSize(bytes: number | undefined, locale: string): string {
+export function formatSize(bytes: number | undefined, locale: string): string {
     if (!bytes) return "";
     const units = ["byte", "kilobyte", "megabyte", "gigabyte"];
     let value = bytes;

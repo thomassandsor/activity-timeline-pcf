@@ -1,12 +1,15 @@
 import { mapPriority, mapState } from "./activityTypes";
-import { makeSnippet, noteHeading } from "./html";
+import { looksLikeHtml, makeSnippet, noteHeading } from "./html";
 import { EditValues, ItemChanges, TimelineItem } from "./types";
 
 /** Brings a loaded item up to date after a save, so its card and preview are right without loading anything again. */
 export function applyChanges(item: TimelineItem, before: EditValues, changes: ItemChanges, noteLabel: string, now: Date): void {
     if (changes.text !== undefined || changes.title !== undefined) {
         const text = changes.text ?? before.text;
-        const snippet = makeSnippet(text, before.textIsRich);
+        // A note's text can gain or lose formatting; an activity's text is only ever changed as plain text
+        const rich = item.kind === "note" && changes.text !== undefined ? looksLikeHtml(text) : before.textIsRich;
+        if (changes.text !== undefined) item.bodyIsHtml = rich;
+        const snippet = makeSnippet(text, rich);
         if (item.kind === "note") {
             item.noteSubject = changes.title ?? before.title;
             const heading = noteHeading(item.noteSubject, item.file?.fileName, snippet, noteLabel);

@@ -1,7 +1,7 @@
 /** Placeholder for removed quoted content; a private-use character can't occur in real text */
 const QUOTE = `${String.fromCharCode(0xe000)}QUOTE${String.fromCharCode(0xe000)}`;
 
-const HTML_HINT =/<\/?(p|div|br|span|table|html|body|b|i|u|strong|em|ul|ol|li|a|img|font|h[1-6])\b/i;
+const HTML_HINT = /<\/?(p|div|br|span|table|html|body|b|i|u|s|strike|del|sub|sup|strong|em|ul|ol|li|a|img|font|blockquote|h[1-6])\b/i;
 
 export function looksLikeHtml(text: string | undefined): boolean {
     return !!text && HTML_HINT.test(text);
@@ -19,6 +19,8 @@ export function htmlToText(html: string): string {
         el.replaceWith(doc.createTextNode(`\n${QUOTE}\n`));
     });
     doc.querySelectorAll("br").forEach((el) => el.replaceWith(doc.createTextNode("\n")));
+    // Table cells sit side by side; without a space their numbers run together
+    doc.querySelectorAll("td,th").forEach((el) => el.append(doc.createTextNode(" ")));
     doc.querySelectorAll("p,div,li,tr,h1,h2,h3,h4,h5,h6").forEach((el) => el.append(doc.createTextNode("\n")));
     return doc.body?.textContent ?? "";
 }

@@ -684,4 +684,103 @@
   <data name="keepOpen" xml:space="preserve">
     <value>Keep open</value>
   </data>
+  <data name="formatting" xml:space="preserve">
+    <value>Formatting</value>
+  </data>
+  <data name="formatBold" xml:space="preserve">
+    <value>Bold (Ctrl+B)</value>
+  </data>
+  <data name="formatItalic" xml:space="preserve">
+    <value>Italic (Ctrl+I)</value>
+  </data>
+  <data name="formatUnderline" xml:space="preserve">
+    <value>Underline (Ctrl+U)</value>
+  </data>
+  <data name="formatBullets" xml:space="preserve">
+    <value>Bulleted list</value>
+  </data>
+  <data name="formatNumbers" xml:space="preserve">
+    <value>Numbered list</value>
+  </data>
+  <data name="formatLink" xml:space="preserve">
+    <value>Insert link (Ctrl+K)</value>
+  </data>
+  <data name="formatMore" xml:space="preserve">
+    <value>More</value>
+  </data>
+  <data name="formatMoreLabel" xml:space="preserve">
+    <value>More formatting</value>
+  </data>
+  <data name="formatStrike" xml:space="preserve">
+    <value>Strikethrough</value>
+  </data>
+  <data name="formatTextColor" xml:space="preserve">
+    <value>Text colour</value>
+  </data>
+  <data name="formatHighlight" xml:space="preserve">
+    <value>Highlight</value>
+  </data>
+  <data name="formatIndent" xml:space="preserve">
+    <value>Increase indent</value>
+  </data>
+  <data name="formatOutdent" xml:space="preserve">
+    <value>Decrease indent</value>
+  </data>
+  <data name="formatQuote" xml:space="preserve">
+    <value>Quote</value>
+  </data>
+  <data name="formatClear" xml:space="preserve">
+    <value>Clear formatting</value>
+  </data>
+  <data name="colorAuto" xml:space="preserve">
+    <value>Automatic</value>
+  </data>
+  <data name="colorNone" xml:space="preserve">
+    <value>No colour</value>
+  </data>
+  <data name="colorRed" xml:space="preserve">
+    <value>Red</value>
+  </data>
+  <data name="colorOrange" xml:space="preserve">
+    <value>Orange</value>
+  </data>
+  <data name="colorGreen" xml:space="preserve">
+    <value>Green</value>
+  </data>
+  <data name="colorBlue" xml:space="preserve">
+    <value>Blue</value>
+  </data>
+  <data name="colorPurple" xml:space="preserve">
+    <value>Purple</value>
+  </data>
+  <data name="colorGrey" xml:space="preserve">
+    <value>Grey</value>
+  </data>
+  <data name="colorYellow" xml:space="preserve">
+    <value>Yellow</value>
+  </data>
+  <data name="colorPink" xml:space="preserve">
+    <value>Pink</value>
+  </data>
+  <data name="linkAddress" xml:space="preserve">
+    <value>Web address</value>
+  </data>
+  <data name="linkAdd" xml:space="preserve">
+    <value>Add link</value>
+  </data>
+  <data name="linkRemove" xml:space="preserve">
+    <value>Remove link</value>
+  </data>
+  <data name="screenshotName" xml:space="preserve">
+    <value>Screenshot</value>
+  </data>
+  <data name="noteHasFile" xml:space="preserve">
+    <value>The note already has a file. Remove it to attach another.</value>
+  </data>
+  <data name="pasteImageInNew" xml:space="preserve">
+    <value>Images are attached when you write a new note.</value>
+  </data>
+  <data name="noteRichReadOnly" xml:space="preserve">
+    <value>This note has tables or images, so it can't be changed here.</value>
+  </data>
 </root>

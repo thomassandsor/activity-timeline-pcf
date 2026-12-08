@@ -17,6 +17,8 @@ conversations, and preview any activity without leaving the form.
 - **Work on it right there:** open tasks, calls, appointments and notes can be changed in the panel and save as
   they're changed. Emails and anything more complex open their real form where the panel was. Closing an activity
   always asks first.
+- **Notes with formatting:** bold, italic, underline, lists and links on the toolbar, with colour, highlight, quote
+  and more one click away. A pasted or dropped screenshot becomes the note's attachment.
 - **Clear status:** typed, coloured icons that stay the same in every state, and a status pill on every item with
   the same words for every type, taken from Dataverse. Overdue items are marked red and counted in a one-line
   summary that filters the feed when clicked.
@@ -188,7 +190,7 @@ first, from the **⋯** menu. Their choice is remembered per table.
 - **Search:** looks in titles and content. It runs when you press **Search** or **Enter** (at least 2 characters),
   not while you type.
 - **Quick actions:** hover an item to mark it complete or open it.
-- **Notes:** **New → Note** writes a note inline, with an optional file; **Ctrl + Enter** saves.
+- **Notes:** **New → Note** writes a note inline, with formatting and an optional file; **Ctrl + Enter** saves.
 - **New since your last visit:** a dot marks items others added since you last opened the record.
 
 ## Working on an item
@@ -201,7 +203,7 @@ plain text.
 |---|---|
 | Task, phone call | Title, description, status, due date and priority |
 | Appointment | Title, description, status, start and end, and priority. Moving the start moves the end with it |
-| Note | Title and text, at any time |
+| Note | Title and text with formatting, at any time |
 | Draft email, custom activities, everything else | **Edit in form** opens the real form where the panel was, and the panel returns when it closes. Custom activities can also be marked complete |
 
 - **Closing asks first:** completing or canceling an activity, from the status list, **Mark complete** in the panel or
@@ -214,9 +216,28 @@ plain text.
 - **Saves** send only what changed. If two people change the same column, the last save wins, without a warning.
 - **Plug-ins, flows and table business rules** run as usual, and their errors show in the panel. **Form scripts and
   form-level business rules don't run**, because no form is open. Where those must run on a table, use the form.
-- Text with formatting and the dates of all-day appointments stay read-only in the panel, with a way to the form.
+- Activity descriptions with formatting, notes with tables or pictures inside the text, and the dates of all-day
+  appointments stay read-only in the panel, with a way to the form.
 - The status list and the form panel use parts of the app that the PCF API doesn't offer. Where they're missing, the
   status is just shown and the record opens normally.
+
+## Formatting in notes
+
+Notes are written in the note box under **New → Note** and edited in the panel, with the same small editor. It's
+built on the browser's own editing, with no editor library.
+
+- **Toolbar:** bold, italic, underline, bulleted and numbered list, and link. **More** holds strikethrough, text
+  colour, highlight, indent, quote and clear formatting. **Ctrl + B**, **I**, **U** and **K** work, and **Ctrl + click**
+  opens a link. The note box always shows the toolbar; the panel shows it while you edit the text.
+- **Stored in Dataverse:** a note without formatting is saved as plain text. One with formatting is saved as HTML in
+  the note's text, which the built-in timeline shows too.
+- **Pasting** from Word or a web page keeps bold, italic, underline, strikethrough, lists, links and quotes. Fonts,
+  colours and pictures are dropped.
+- **Pasted or dropped files**, screenshots included, become the note's attachment. A note holds one file, so a
+  second one is refused with a message. A pasted screenshot is named after the date and time.
+- **Notes written elsewhere** keep their formatting when edited here. Notes with tables or pictures inside the text
+  are shown read-only, so a save never strips them.
+- **Cards** show the plain text; the formatting shows in the panel.
 
 ## Languages
 
@@ -239,6 +260,8 @@ request (see [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md)).
 - **Writes:** it only writes when the user acts: by saving a note, or by changing or closing an activity.
 - **Email bodies:** shown in a sandboxed frame that can't run scripts. Remote images are blocked until the user
   chooses to show them.
+- **Notes:** anything pasted or loaded into the note editor is cleaned first in an inert document: no scripts, event
+  handlers, pictures or style rules beyond text formatting, and links only to `http`, `https`, `mailto` and `tel`.
 - **Stored in the browser:** the user's view preferences per table (sort, density, filters) and the time of their
   last visit to each of their 500 most recently opened records, in the browser's local storage. For the browser
   session, which records have more activities than fit on one page, in session storage.

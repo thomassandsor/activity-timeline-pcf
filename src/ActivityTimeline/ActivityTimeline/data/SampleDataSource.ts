@@ -95,6 +95,16 @@ function seeds(): Seed[] {
             body: "Serial no. TX-2026-04411. Bought March 14, 2026 at Harbor Motors.",
         },
         {
+            // Written in the built-in timeline's editor: a styled wrapper around the formatting
+            entity: "annotation", title: "Call with Emma about the replacements", ago: 2 * DAY, from: [SAM],
+            body: `<div class="ck-content" data-wrapper="true" dir="ltr" style="--ck-image-style-spacing: 1.5em; font-family: Segoe UI; font-size: 11pt;"><p style="margin:0;">Emma confirmed that the <strong>replacement boxes</strong> ship on Friday.</p><ul><li>Two boxes for the showroom</li><li>The invoice goes to <em>Harbor Motors</em></li></ul></div>`,
+        },
+        {
+            // Has a table, which the note editor can't make, so it stays read-only
+            entity: "annotation", title: "Agreed prices", ago: 6 * DAY, from: [ME],
+            body: `<p>Prices agreed for spring:</p><table><tr><td>TX-400</td><td>4 990</td></tr><tr><td>TX-500</td><td>6 490</td></tr></table>`,
+        },
+        {
             entity: "annotation", title: "Internal assessment", ago: 4 * DAY, from: [ME],
             body: "Third case this month with the lock cylinder on TX-400 from the same batch. Should be reported to the product manager.",
         },
@@ -331,10 +341,11 @@ export class SampleDataSource implements TimelineDataSource {
     public createNote(note: NewNote): Promise<void> {
         const now = Date.now();
         const id = `sample-new-${now}`;
-        const heading = noteHeading(note.title, note.file?.name, makeSnippet(note.text, false), LABELS.annotation);
+        const isHtml = looksLikeHtml(note.text);
+        const heading = noteHeading(note.title, note.file?.name, makeSnippet(note.text, isHtml), LABELS.annotation);
         this.items.unshift({
             key: `annotation:${id}`, id, entity: "annotation", kind: "note", typeLabel: LABELS.annotation,
-            title: heading.title, snippet: heading.snippet, body: note.text, bodyIsHtml: false,
+            title: heading.title, noteSubject: note.title, snippet: heading.snippet, body: note.text || undefined, bodyIsHtml: isHtml,
             date: new Date(now), dateField: "createdon", createdOn: new Date(now), state: "completed", isOverdue: false, owner: ME, createdBy: ME,
             from: [ME], to: [], cc: [], attendees: [],
             file: note.file ? { id, entity: "annotation", fileName: note.file.name, mimeType: note.file.type, size: note.file.size } : undefined,

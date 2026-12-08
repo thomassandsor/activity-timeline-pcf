@@ -14,7 +14,8 @@ src/ActivityTimeline/            The PCF control (React virtual control, Fluent 
   ActivityTimeline/
     index.ts                     Entry point: reads the configuration and record, picks the data source
     model/                       Pure logic: configuration, dates (user's Dataverse time zone), HTML handling,
-                                 feed grouping and threading, activity type defaults, strings
+                                 note formatting (richText.ts), feed grouping and threading, activity type
+                                 defaults, strings
     data/DataverseDataSource.ts  FetchXML and Web API queries, rollup, mapping, actions, navigation
     data/SampleDataSource.ts     Sample data for the local test harness (left out of production builds)
     data/dataSource.ts           Data source contract, MergedPager (merges paged queries in date order) and
@@ -54,7 +55,7 @@ dotnet build -c Release
 ```
 
 Remove `src/ActivityTimeline/out` first: the solution build reuses whatever is there, so a development build left by
-`npm run build` would end up in the zips. A production `bundle.js` is about 200 KB; a development one is over 3 MB.
+`npm run build` would end up in the zips. A production `bundle.js` is about 225 KB; a development one is over 3 MB.
 
 The output in `solution/bin/Release/` is `ActivityTimeline.zip` (unmanaged) and `ActivityTimeline_managed.zip`
 (managed).
@@ -111,10 +112,13 @@ If Dataverse refuses a query's scope, the control narrows it for the session and
 record's own activities → regarding only.
 
 Security: email and rich-text bodies render in an iframe without `allow-scripts`, with a Content Security Policy
-that blocks everything except inline styles and, when allowed, images.
+that blocks everything except inline styles and, when allowed, images. Notes are written and edited in a
+`contenteditable` editor (`ui/RichTextEditor.tsx`, using `document.execCommand`). Everything put into it, pasted or
+loaded, is cleaned first in an inert `DOMParser` document (`model/richText.ts`): allowlisted tags, attributes and
+text styles, and links only to `http`, `https`, `mailto` and `tel`.
 
 Theming: Fluent UI v9 tokens from `context.fluentDesignLanguage`, so the control follows the app's theme. React,
-React DOM and Fluent are platform libraries; the production bundle is about 150 KB.
+React DOM and Fluent are platform libraries; the production bundle is about 225 KB.
 
 Platform library versions: the manifest asks for React 16.14.0 and Fluent 9.46.2, the highest Fluent 9 version
 Dataverse accepts in a manifest at the time of writing (the app loads a newer 9.x at runtime).
